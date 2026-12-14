@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TEMPLATE: the title, description and colors are filled in from site.json by site.js.
+       Do not type business details in this file. See TEMPLATE.md. -->
+  <title>Loading…</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#b5411f">
+  <link rel="stylesheet" href="style.css">
+  <!-- Without JavaScript the page cannot be filled in, so at least show the message below. -->
+  <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+</head>
+<body>
+
+  <a class="skip-link" href="#menu">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" data-site="business.shortName"></a>
+      <nav aria-label="Main">
+        <ul class="nav-list" id="nav-list"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <noscript>
+      <p class="container load-error">Please turn on JavaScript to see this website.</p>
+    </noscript>
+    <p class="container load-error" id="load-error" hidden>
+      Sorry, this page could not load. Please refresh, or try again in a few minutes.
+    </p>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker" data-site="business.kicker"></p>
+        <h1 data-site="business.name"></h1>
+        <p class="hero-text" data-site="business.heroText"></p>
+        <div class="hero-actions" id="hero-contact">
+          <a class="btn btn-primary" href="#menu" data-site="business.heroButton"></a>
+          <!-- Call and Messenger buttons are added here by site.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU / PRODUCTS / SERVICES (items come from menu.json) -->
+    <section id="menu" class="section">
+      <div class="container">
+        <h2 data-site="menu.title"></h2>
+        <p class="section-intro" data-site="menu.intro"></p>
+        <div class="menu-grid" id="menu-grid"></div>
+        <p class="combo" id="menu-highlight">
+          <strong data-site="menu.highlightTitle"></strong>
+          <span data-site="menu.highlight"></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <h2 data-site="gallery.title"></h2>
+        <ul class="gallery" id="gallery-list"></ul>
+      </div>
+    </section>
+
+    <!-- HOURS -->
+    <section id="hours" class="section">
+      <div class="container">
+        <h2 data-site="hours.title"></h2>
+        <table class="hours">
+          <tbody id="hours-rows"></tbody>
+        </table>
+        <p class="note" data-site="hours.note"></p>
+      </div>
+    </section>
+
+    <!-- LOCATION AND CONTACT -->
+    <section id="find-us" class="section section-alt">
+      <div class="container">
+        <h2 data-site="address.title"></h2>
+        <address class="address" id="address-lines"></address>
+        <p class="placeholder-tag" id="placeholder-tag"></p>
+        <div class="find-actions" id="find-actions"></div>
+        <p class="note" data-site="address.note"></p>
+        <ul class="social-links" id="social-links" aria-label="Social media"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-copy"></p>
+      <p data-site="footer.note"></p>
+      <p class="photo-credits" id="photo-credits" hidden></p>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>

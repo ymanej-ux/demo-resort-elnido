@@ -1,0 +1,519 @@
+/* ===== Small Business Website Template ===== */
+/* Mobile-first: base styles are for phones, wider screens are added with min-width media queries.
+   Colors and fonts below are only DEFAULTS. The real values come from "colors" and "fonts"
+   in site.json (site.js copies them into these variables). You should not need to edit this file. */
+
+:root {
+  /* --- Main colors (set from site.json) --- */
+  --color-primary: #b5411f;       /* header, buttons, prices */
+  --color-primary-dark: #8f3014;  /* headings, hero */
+  --color-accent: #e8a33d;        /* highlight box, focus outline, hero button */
+  --color-bg: #fff8ee;            /* page background */
+  --color-bg-alt: #fbeedb;        /* every other section */
+  --color-text: #3a2418;
+  --color-text-soft: #6b4a38;
+
+  /* --- Fonts (set from site.json) --- */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-body);
+
+  /* --- Mixed automatically from the main colors: no need to change these --- */
+  --color-hero-light: color-mix(in srgb, var(--color-primary) 80%, white);
+  --color-kicker: color-mix(in srgb, var(--color-accent) 35%, white);
+  --color-border: color-mix(in srgb, var(--color-accent) 30%, white);
+  --color-line: color-mix(in srgb, var(--color-accent) 18%, white);
+  --color-img-bg: color-mix(in srgb, var(--color-accent) 40%, var(--color-bg));
+  --color-footer-text: color-mix(in srgb, var(--color-bg) 90%, var(--color-accent));
+  --shadow: 0 2px 8px color-mix(in srgb, var(--color-text) 8%, transparent);
+
+  --radius: 12px;
+  --tap: 48px;           /* minimum tap target size */
+}
+
+/* Anything with the "hidden" attribute stays hidden, even if a class gives it display: flex */
+[hidden] {
+  display: none !important;
+}
+
+/* Keep the page invisible for the split second while site.js fills it in,
+   so visitors never see empty boxes. site.js removes the class when done. */
+html.is-loading body {
+  opacity: 0;
+}
+
+body {
+  transition: opacity 0.2s;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7.5rem; /* so the sticky header (1 or 2 lines on phones) does not cover section titles */
+}
+
+@media (min-width: 640px) {
+  html { scroll-padding-top: 4.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, .brand {
+  font-family: var(--font-heading);
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  color: var(--color-primary-dark);
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  background: var(--color-text);
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;   /* long business names or menu labels: the menu moves to a 2nd line */
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+}
+
+/* Never break a name or menu label in the middle ("Stay / info") */
+.brand,
+.nav-list a {
+  white-space: nowrap;
+}
+
+.brand {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-decoration: none;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0 -0.6rem;   /* first link lines up with the business name when it wraps */
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.nav-list a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 0.6rem;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  width: 100%;  /* full-width on phones: easy to tap with a thumb */
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #1877f2; /* Facebook blue so people recognise it */
+  color: #fff;
+}
+
+/* ===== Hero ===== */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--color-accent) 45%, transparent), transparent 55%),
+    linear-gradient(160deg, var(--color-hero-light), var(--color-primary-dark));
+  color: #fff;
+  padding: 3rem 0 3.25rem;
+}
+
+.hero-kicker {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--color-kicker);
+}
+
+.hero h1 {
+  font-size: 2.25rem;
+}
+
+.hero-text {
+  font-size: 1.15rem;
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+}
+
+.hero-actions,
+.find-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero .btn-primary {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 3rem 0;
+}
+
+.section-alt {
+  background: var(--color-bg-alt);
+}
+
+.section-intro,
+.note {
+  color: var(--color-text-soft);
+  margin: 0 0 1.5rem;
+}
+
+.note {
+  margin-top: 1.25rem;
+}
+
+/* ===== Menu ===== */
+.menu-group h3:first-child {
+  margin-top: 0;
+}
+
+.menu-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.menu-group {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.menu-list li:last-child {
+  border-bottom: 0;
+}
+
+/* dish name takes the free space, so the price sits on the right */
+.dish {
+  flex: 1;
+}
+
+.dish-name {
+  display: block;
+}
+
+.dish-desc {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-text-soft);
+  line-height: 1.4;
+}
+
+/* items marked "available": false in menu.json */
+.sold-out .dish-name {
+  text-decoration: line-through;
+}
+
+.sold-out .dish,
+.sold-out .price {
+  opacity: 0.55;
+}
+
+.menu-status {
+  color: var(--color-text-soft);
+  font-style: italic;
+}
+
+.price {
+  font-weight: 800;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.combo {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  background: var(--color-accent);
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+}
+
+/* Hero with a photo (set "heroImage" in site.json). A dark layer of the brand color
+   sits on top of the photo so the white text stays easy to read (WCAG contrast). */
+.hero.has-image {
+  background:
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--color-primary-dark) 88%, transparent),
+      color-mix(in srgb, var(--color-primary-dark) 62%, transparent)),
+    var(--hero-image) var(--hero-position, center) / cover no-repeat,
+    var(--color-primary-dark);
+}
+
+/* ===== Gallery ===== */
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.gallery img {
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+  background: var(--color-img-bg); /* shows while the image is still loading */
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+/* "Photo by NAME on Unsplash" under each picture */
+.gallery figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-text-soft);
+}
+
+.gallery figcaption a,
+.photo-credits a {
+  color: inherit;
+}
+
+/* ===== Hours ===== */
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.hours th,
+.hours td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.hours tr:last-child th,
+.hours tr:last-child td {
+  border-bottom: 0;
+}
+
+.hours td {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: right;
+}
+
+/* ===== Location ===== */
+.address {
+  font-style: normal;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.placeholder-tag {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.2rem 0.6rem;
+  background: #fff3c4;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.btn-call {
+  background: var(--color-text);
+  color: #fff;
+}
+
+.social-links {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.load-error {
+  margin: 2rem auto;
+  padding: 1rem 1.25rem;
+  background: #fff3c4;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: var(--color-text);
+  color: var(--color-footer-text);
+  text-align: center;
+  padding: 2rem 0;
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.site-footer .photo-credits {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+/* ===== Hover only on devices with a real mouse (avoids "sticky" hover after a tap) ===== */
+@media (hover: hover) {
+  .btn:hover { filter: brightness(1.08); }
+  .nav-list a:hover { text-decoration: underline; }
+}
+
+/* ===== Tablet and up ===== */
+@media (min-width: 640px) {
+  .hero { padding: 4.5rem 0; }
+  .hero h1 { font-size: 3rem; }
+
+  .btn { width: auto; }
+
+  .hero-actions,
+  .find-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .menu-grid { grid-template-columns: 1fr 1fr; }
+
+  .gallery { gap: 1rem; }
+}
+
+/* ===== Desktop ===== */
+@media (min-width: 960px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+}

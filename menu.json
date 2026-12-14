@@ -1,0 +1,14 @@
+[
+  { "name": "Garden Room", "description": "Queen bed, air-con, garden view. Good for 2.", "price": 3500, "category": "rooms", "available": true },
+  { "name": "Beachfront Cottage", "description": "Steps from the sand, private porch. Good for 2.", "price": 5800, "category": "rooms", "available": true },
+  { "name": "Sunset Suite", "description": "Sea-view balcony and bathtub. Good for 2.", "price": 7500, "category": "rooms", "available": false },
+  { "name": "Family Villa", "description": "Two bedrooms and a kitchenette. Good for up to 6.", "price": 9500, "category": "rooms", "available": true },
+
+  { "name": "Tour A: Lagoons & Beaches", "description": "Full day, with lunch on the beach.", "price": 1400, "category": "tours", "available": true },
+  { "name": "Tour C: Hidden Beaches", "description": "Full day, with snorkeling stops.", "price": 1600, "category": "tours", "available": true },
+  { "name": "Private Boat Tour", "description": "Your own boat and route, up to 8 people. Price per boat.", "price": 9000, "category": "tours", "available": true },
+
+  { "name": "Kayak Rental", "description": "Half day, life vest included.", "price": 500, "category": "extras", "available": true },
+  { "name": "Snorkel Gear", "description": "Mask and fins for the whole stay.", "price": 0, "category": "extras", "available": true },
+  { "name": "Airport Pickup", "description": "One way, per van.", "price": 600, "category": "extras", "available": true }
+]
