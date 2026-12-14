@@ -49,7 +49,7 @@
     "tiktok": ""
   },
 
-  "style": { "radius": "20px" },
+  "style": { "radius": "20px", "animations": true },
 
   "colors": {
     "primary": "#0e7490",
@@ -85,14 +85,16 @@
 
   "gallery": {
     "title": "Island days await",
+    "layout": "slider",
+    "autoplay": 6,
     "images": [
-      { "src": "https://images.unsplash.com/photo-1519101236449-ac8098e16f15?auto=format&fit=crop&w=800&h=600&q=70", "alt": "Bird's-eye view of island-hopping boats on clear blue water near a small islet",
+      { "src": "https://images.unsplash.com/photo-1519101236449-ac8098e16f15?auto=format&fit=crop&w=1200&h=800&q=70", "alt": "Bird's-eye view of island-hopping boats on clear blue water near a small islet",
         "credit": { "name": "Cris Tagupa", "profile": "https://unsplash.com/@cjtagupa?utm_source=demo_site&utm_medium=referral", "source": "Unsplash", "sourceUrl": "https://unsplash.com/photos/WHDuMggGxoY?utm_source=demo_site&utm_medium=referral" } },
-      { "src": "https://images.unsplash.com/photo-1746260948448-d741c5838c16?auto=format&fit=crop&w=800&h=600&q=70", "alt": "Kayaking through turquoise water surrounded by steep green cliffs",
+      { "src": "https://images.unsplash.com/photo-1746260948448-d741c5838c16?auto=format&fit=crop&w=1200&h=800&q=70", "alt": "Kayaking through turquoise water surrounded by steep green cliffs",
         "credit": { "name": "Roman Lezhnin", "profile": "https://unsplash.com/@le_libertinage?utm_source=demo_site&utm_medium=referral", "source": "Unsplash", "sourceUrl": "https://unsplash.com/photos/Tx6hqbZuHPo?utm_source=demo_site&utm_medium=referral" } },
-      { "src": "https://images.unsplash.com/photo-1632307918787-8cb52566dd35?auto=format&fit=crop&w=800&h=600&q=70", "alt": "Quiet white-sand beach lined with green trees",
+      { "src": "https://images.unsplash.com/photo-1632307918787-8cb52566dd35?auto=format&fit=crop&w=1200&h=800&q=70", "alt": "Quiet white-sand beach lined with green trees",
         "credit": { "name": "Rafael Loreto", "profile": "https://unsplash.com/@raflors?utm_source=demo_site&utm_medium=referral", "source": "Unsplash", "sourceUrl": "https://unsplash.com/photos/JhxSgHkV80w?utm_source=demo_site&utm_medium=referral" } },
-      { "src": "https://images.unsplash.com/photo-1715884109891-656007e1b4e2?auto=format&fit=crop&w=800&h=600&q=70", "alt": "A person standing on the beach at sunset",
+      { "src": "https://images.unsplash.com/photo-1715884109891-656007e1b4e2?auto=format&fit=crop&w=1200&h=800&q=70", "alt": "A person standing on the beach at sunset",
         "credit": { "name": "Wilfriend Royce Quiras", "profile": "https://unsplash.com/@royceq?utm_source=demo_site&utm_medium=referral", "source": "Unsplash", "sourceUrl": "https://unsplash.com/photos/nKSIwdMvWrU?utm_source=demo_site&utm_medium=referral" } }
     ]
   },

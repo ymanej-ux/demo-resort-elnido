@@ -232,6 +232,194 @@ function fillGallery(s) {
     li.append(figure);
     list.append(li);
   });
+
+  if (s.gallery.layout === "slider") makeSlider(list, s.gallery.autoplay);
+}
+
+// ---------- 6a. Photo slider (site.json: "gallery": { "layout": "slider" }) ----------
+// The photos sit in one row that scrolls sideways (CSS scroll snap does the swiping).
+// This function only adds the ‹ › buttons, the dots and the "Photo 2 of 4" text.
+
+function makeSlider(list, autoplaySeconds) {
+  const slides = [...list.children];
+  if (slides.length < 2) return; // one photo: nothing to slide
+
+  list.classList.add("slider");
+  list.tabIndex = 0; // keyboard users can focus it and use the arrow keys
+  list.setAttribute("aria-label", "Photos. Use the buttons below or the arrow keys to see more.");
+
+  function button(className, text, label) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = className;
+    b.textContent = text;
+    b.setAttribute("aria-label", label);
+    return b;
+  }
+
+  const prev = button("slider-btn", "‹", "Previous photo");
+  const next = button("slider-btn", "›", "Next photo");
+  const dots = document.createElement("div");
+  dots.className = "slider-dots";
+  const dotButtons = slides.map((slide, i) => {
+    const dot = button("slider-dot", "", "Show photo " + (i + 1));
+    dot.addEventListener("click", () => goTo(i));
+    dots.append(dot);
+    return dot;
+  });
+
+  const controls = document.createElement("div");
+  controls.className = "slider-controls";
+  controls.append(prev, dots, next);
+
+  // Screen readers announce the change politely (after what they are reading now)
+  const status = document.createElement("p");
+  status.className = "slider-status";
+  status.setAttribute("aria-live", "polite");
+
+  list.after(controls, status);
+
+  let current = 0;
+
+  // Scroll to a photo. The CSS decides if it slides smoothly or jumps (reduce motion).
+  // After the last photo comes the first again, and the other way round.
+  function goTo(index) {
+    const i = (index + slides.length) % slides.length;
+    list.scrollTo({ left: slides[i].offsetLeft });
+  }
+
+  // When the visitor moves the photos THEMSELVES, autoplay stops for good:
+  // they are in control now. (stopAutoplay is filled in below, only if autoplay is on.)
+  let stopAutoplay = () => {};
+
+  prev.addEventListener("click", () => { stopAutoplay(); goTo(current - 1); });
+  next.addEventListener("click", () => { stopAutoplay(); goTo(current + 1); });
+  dotButtons.forEach((dot) => dot.addEventListener("click", stopAutoplay));
+  list.addEventListener("pointerdown", () => stopAutoplay()); // swipe or drag
+  list.addEventListener("wheel", () => stopAutoplay(), { passive: true });
+
+  function show(i) {
+    current = i;
+    status.textContent = "Photo " + (i + 1) + " of " + slides.length;
+    dotButtons.forEach((dot, n) => dot.setAttribute("aria-current", n === i ? "true" : "false"));
+  }
+
+  // Watch which photo is (mostly) on screen: works for buttons, swipes and arrow keys alike.
+  // IntersectionObserver lets the browser tell us, instead of checking on every scroll pixel.
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) show(slides.indexOf(entry.target));
+      });
+    },
+    { root: list, threshold: 0.6 }
+  );
+  slides.forEach((slide) => watcher.observe(slide));
+  show(0);
+
+  // ---------- Autoplay (site.json: "gallery": { "autoplay": 6 } = next photo every 6 seconds) ----------
+  // Done the accessible way (WCAG 2.2.2 "Pause, Stop, Hide"):
+  //  - a Pause / Play button that is always there
+  //  - waits while the mouse is over the photos or the keyboard is in the slider
+  //  - waits while the slider is off screen or the browser tab is hidden (saves battery)
+  //  - does NOT start by itself when the visitor has "Reduce motion" turned on
+  //  - stops for good when the visitor moves the photos themselves
+  const seconds = Number(autoplaySeconds);
+  if (!(seconds >= 4)) return; // not set, or too fast to read the caption: no autoplay
+
+  const playButton = button("slider-btn slider-play", "", "");
+  controls.prepend(playButton);
+
+  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let onScreen = false;
+  let hovering = false;
+  let timer = null;
+
+  // ":focus-within" = the keyboard is in the slider right now (asked fresh every time)
+  function isRunning() {
+    return !paused && onScreen && !hovering && !list.matches(":focus-within") && !document.hidden;
+  }
+
+  // Called after every change: starts or stops the timer, and updates the button
+  function refresh() {
+    clearTimeout(timer);
+    // The clock keeps ticking unless the visitor pressed Pause; on each tick
+    // isRunning() decides if the photo really moves (hover, keyboard, off screen...).
+    if (!paused) {
+      timer = setTimeout(() => {
+        if (isRunning()) goTo(current + 1); // check again: things may have changed in 6 seconds
+        refresh();
+      }, seconds * 1000);
+    }
+    playButton.textContent = paused ? "▶︎" : "❚❚"; // ︎: show ▶ as text, not as a colored emoji
+    playButton.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    // While it plays by itself, do not let screen readers announce every new photo
+    status.setAttribute("aria-live", isRunning() ? "off" : "polite");
+  }
+
+  playButton.addEventListener("click", () => {
+    paused = !paused;
+    if (!paused) goTo(current + 1); // pressing Play shows the next photo right away
+    refresh();
+  });
+
+  stopAutoplay = () => {
+    paused = true;
+    refresh();
+  };
+
+  // Wait while the mouse is over the photos or the buttons
+  [list, controls].forEach((el) => {
+    el.addEventListener("mouseenter", () => { hovering = true; refresh(); });
+    el.addEventListener("mouseleave", () => { hovering = false; refresh(); });
+  });
+
+  // Wait while a keyboard user is in the slider (using the arrow keys)
+  list.addEventListener("focusin", refresh);
+  list.addEventListener("focusout", () => setTimeout(refresh)); // after focus has really left
+
+  // Only play while at least half of the slider is on screen
+  new IntersectionObserver(
+    ([entry]) => {
+      onScreen = entry.isIntersecting;
+      refresh();
+    },
+    { threshold: 0.5 }
+  ).observe(list);
+
+  // Another browser tab is open, or the phone screen is off: stop
+  document.addEventListener("visibilitychange", refresh);
+
+  refresh();
+}
+
+// ---------- 6c. Gentle animations (site.json: "style": { "animations": true }) ----------
+// Sections fade in as they scroll into view. Skipped completely when the visitor
+// has "Reduce motion" turned on, so the page simply shows everything at once.
+
+function setupMotion(s) {
+  if (!(s.style && s.style.animations)) return;
+  document.documentElement.classList.add("motion"); // turns on the hover effects in style.css
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target); // animate only once, then stop watching
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px" } // start when the section is a little way into the screen
+  );
+
+  // Animate the content of each section (not the colored background behind it)
+  document.querySelectorAll("main .section:not([hidden]) > .container").forEach((el) => {
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
 }
 
 // ---------- 6b. Big background photo behind the top (hero) section ----------
@@ -380,6 +568,7 @@ async function buildSite() {
     const menuDone = fillMenu(s); // menu loads its own file; nav can be built meanwhile
     fillNav(s);
     await menuDone;
+    setupMotion(s); // last, so it sees the finished page
   } catch (error) {
     console.error("Could not load site.json:", error);
     document.getElementById("load-error").hidden = false;

@@ -495,6 +495,181 @@ a:focus-visible,
   .nav-list a:hover { text-decoration: underline; }
 }
 
+/* ===== Animations: only when site.json has "style": { "animations": true } =====
+   site.js then adds the class "motion" to <html>.
+   Rules we follow:
+   - Animate only transform and opacity: the browser can do these on the graphics chip,
+     so they stay smooth even on cheap phones (no "jank").
+   - Short and gentle: 0.2s for hover, 0.6s for fade-in, small distances (a few pixels).
+   - Everything that MOVES is inside "prefers-reduced-motion: no-preference",
+     so people who turned on "Reduce motion" on their phone or computer get a still page. */
+
+/* Sections fade in and slide up a little when they scroll into view (site.js adds .reveal / .is-visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion .btn,
+  .motion .menu-group,
+  .motion .slider-btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  /* Touch screens: a tiny "press" when tapped, so the button feels real */
+  .motion .btn:active,
+  .motion .slider-btn:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Buttons lift 2px with a soft shadow: "you can click me" */
+  .motion .btn:hover,
+  .motion .slider-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--color-text) 20%, transparent);
+  }
+
+  /* Price cards lift a little */
+  .motion .menu-group:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--color-text) 12%, transparent);
+  }
+}
+
+/* Safety net: even if the setting changes while the page is open, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===== Photo slider: site.json "gallery": { "layout": "slider" } =====
+   Built on normal scrolling with "scroll snap": swiping works on phones for free,
+   arrow keys work on computers, and no extra library is needed. No autoplay:
+   photos only move when the visitor asks. */
+.gallery.slider {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;           /* hide the scrollbar: the buttons and dots replace it */
+  position: relative;              /* so each slide's offsetLeft is measured from the slider */
+  border-radius: var(--radius);
+}
+
+.gallery.slider::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery.slider > li {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.gallery.slider img {
+  aspect-ratio: 3 / 2;
+}
+
+.gallery.slider figcaption {
+  padding: 0 0.25rem;
+}
+
+.gallery.slider:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery.slider { scroll-behavior: auto; } /* jump straight to the photo, no sliding */
+  .slider-dot::before { transition: none; }
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.slider-btn {
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Pause / Play: a different look from ‹ ›, so it is not mistaken for "next" */
+.slider-play {
+  font-size: 1rem;
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  margin-right: 0.5rem;
+}
+
+.slider-dots {
+  display: flex;
+}
+
+/* The button is a big invisible tap area; the dot is drawn inside it */
+.slider-dot {
+  width: 1.75rem;
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.slider-dot::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-primary);   /* outline ring: easy to see (WCAG 3:1 for controls) */
+  background: transparent;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.slider-dot[aria-current="true"]::before {
+  width: 1.4rem;
+  background: var(--color-primary);
+}
+
+.slider-btn:focus-visible,
+.slider-dot:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.slider-status {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text-soft);
+}
+
 /* ===== Tablet and up ===== */
 @media (min-width: 640px) {
   .hero { padding: 4.5rem 0; }

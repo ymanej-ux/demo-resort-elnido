@@ -163,6 +163,28 @@ Kung `"googleFontsUrl": ""`, gamiton ang font sa device (paspas, ug walay downlo
 
 ---
 
+## ✨ Animations ug photo slider (opsyonal)
+
+```json
+"style": { "radius": "20px", "animations": true },
+"gallery": { "title": "...", "layout": "slider", "images": [ ... ] }
+```
+- `"animations": true` → ang mga section hinay nga mo-**fade in** samtang mo-scroll, ug ang mga button ug card mo-**alsa og gamay** kung i-hover.
+- `"layout": "slider"` → ang gallery mahimong **slider**: usa ka photo matag higayon, nga naay ‹ › buttons, mga tuldok, ug pwede i-swipe sa phone. **Walay autoplay.**
+- Kung tangtangon kining duha, mobalik sa yano nga page.
+- Kung naka-on ang **"Reduce motion"** sa phone o computer sa bisita, **walay molihok**. Kini para sa mga tawo nga malipong sa animation.
+- Para sa slider, gamita ang mas dako nga photos (`w=1200&h=800`), kay puno ang gilapdon niini.
+
+**Autoplay (opsyonal):** `"gallery": { "layout": "slider", "autoplay": 6, ... }` = mobalhin ang photo matag **6 segundos**.
+- Kanunay naay **⏸ Pause / ▶ Play** button (WCAG 2.2.2).
+- Mohunong kung naa ang **mouse** sa photo, kung naa ang **keyboard** sa slider, kung **dili makita** ang slider sa screen, o kung naa sa **laing tab** ang bisita.
+- **Mohunong sa hingpit** kung ang bisita mismo ang mo-click sa ‹ ›, mga tuldok, o mo-swipe.
+- Naka-on ang **"Reduce motion"**? **Dili kini mosugod** sa kaugalingon, apan pwede i-press ang ▶.
+- Labing menos **4** segundos (ubos niana, dili ma-on), aron mabasa pa ang caption.
+- 💡 Kasagaran, **mas maayo nga walay autoplay**. Gamita lang kung ang client mismo ang mangayo.
+
+---
+
 ## 📜 Libre nga photos: mga balaod
 
 **Unsplash** (unsplash.com) ug **Pexels** (pexels.com): libre, apan **naay balaod**.
